@@ -1,0 +1,38 @@
+{
+  "name": "collaborative-task-board",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@taskboard/api\" \"npm run dev --workspace=@taskboard/web\"",
+    "dev:api": "npm run dev --workspace=@taskboard/api",
+    "dev:web": "npm run dev --workspace=@taskboard/web",
+    "build": "npm run build --workspace=@taskboard/shared && npm run build --workspace=@taskboard/api && npm run build --workspace=@taskboard/web",
+    "typecheck": "npm run typecheck --workspace=@taskboard/shared && npm run typecheck --workspace=@taskboard/api && npm run typecheck --workspace=@taskboard/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspace=@taskboard/api && npm run test --workspace=@taskboard/web",
+    "test:api": "npm run test --workspace=@taskboard/api",
+    "test:web": "npm run test --workspace=@taskboard/web",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "db:migrate": "npm run db:migrate --workspace=@taskboard/api",
+    "db:seed": "npm run db:seed --workspace=@taskboard/api",
+    "db:studio": "drizzle-kit studio --config=drizzle.config.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  }
+}
